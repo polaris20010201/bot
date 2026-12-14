@@ -12,10 +12,17 @@ FLOW_REASON = (
 ENTRY = f"Bitcoin at ${PRICE_USD:,} USD on {TARGET_DATE}: {FLOW_REASON}"
 
 
+def render_entry() -> str:
+    text = " ".join(ENTRY.split())
+    if not 1 <= len(text) <= 160:
+        raise ValueError("entry must contain 1 to 160 characters")
+    return text
+
+
 def main() -> None:
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(ENTRY + "\n", encoding="utf-8")
+    output.write_text(render_entry() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
