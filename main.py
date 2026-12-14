@@ -3,10 +3,13 @@
 
 from pathlib import Path
 
-ENTRY = (
-    "Bitcoin at $46,800 USD Friday, Dec 18: U.S. spot BTC ETFs are down "
-    "$804M net in December through Dec 11, keeping flow demand fragile."
+PRICE_USD = 46_800
+TARGET_DATE = "Friday, Dec 18, 2026"
+FLOW_REASON = (
+    "U.S. spot BTC ETFs are down $804M net in December through Dec 11, "
+    "keeping spot demand fragile."
 )
+ENTRY = f"Bitcoin at ${PRICE_USD:,} USD on {TARGET_DATE}: {FLOW_REASON}"
 
 
 def main() -> None:
